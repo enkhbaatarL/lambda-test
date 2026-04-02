@@ -4,6 +4,7 @@ env:
   variables:
     PACKAGE_DIR: package
     ZIP_FILE: lambda.zip
+    LAMBDA_FUNCTION_NAME: crud_api_handler
 
 phases:
   install:
