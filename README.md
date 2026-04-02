@@ -25,6 +25,15 @@ Set this environment variable in the CodeBuild project:
 
 - `LAMBDA_FUNCTION_NAME`: the name of the Lambda function to update
 
+You can keep the intended value documented locally in an env template:
+
+```dotenv
+LAMBDA_FUNCTION_NAME=my-hello-lambda
+```
+
+For AWS CodeBuild, add the same key/value in the project configuration under
+Environment variables.
+
 The CodeBuild service role also needs permission to update the Lambda function,
 for example:
 
