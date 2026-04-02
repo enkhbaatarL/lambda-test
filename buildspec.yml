@@ -27,8 +27,7 @@ phases:
      - echo "LAMBDA_FUNCTION_NAME=$LAMBDA_FUNCTION_NAME"
      - echo "ZIP_FILE=$ZIP_FILE"
      - ls -l
-     - aws sts get-caller-identity
-     - aws configure get region
+     - aws sts get-caller-identity     
      - aws lambda get-function --function-name "$LAMBDA_FUNCTION_NAME"
      - aws lambda update-function-code --function-name "$LAMBDA_FUNCTION_NAME" --zip-file "fileb://$ZIP_FILE"     
 
