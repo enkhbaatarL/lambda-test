@@ -1,0 +1,30 @@
+version: 0.2
+
+env:
+  variables:
+    PACKAGE_DIR: package
+    ZIP_FILE: lambda.zip
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - python --version
+      - pip install --upgrade pip
+  build:
+    commands:
+      - if [ -d "$PACKAGE_DIR" ]; then rm -rf "$PACKAGE_DIR"; fi
+      - mkdir -p "$PACKAGE_DIR"
+      - pip install -r requirements.txt -t "$PACKAGE_DIR"
+      - cp app.py "$PACKAGE_DIR"/
+      - cd "$PACKAGE_DIR"
+      - zip -r "../$ZIP_FILE" .
+      - cd ..
+  post_build:
+    commands:
+      - aws lambda update-function-code --function-name "$LAMBDA_FUNCTION_NAME" --zip-file "fileb://$ZIP_FILE"
+
+artifacts:
+  files:
+    - lambda.zip
